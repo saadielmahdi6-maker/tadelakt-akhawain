@@ -12,6 +12,9 @@ section{padding:25px 15px}
 img{width:100%; max-width:450px; border-radius:15px; margin:10px 0}
 .card{background:#fff; padding:20px; margin:15px auto; max-width:450px; border-radius:15px; box-shadow:0 2px 10px #ddd}
 h2{color:#1a3c34}
+input,select,textarea{width:90%; max-width:400px; padding:14px; margin:8px 0; border:1px solid #ccc; border-radius:12px; font-size:17px; font-family:Arial; box-sizing:border-box}
+button{background:#1a3c34; color:#fff; padding:15px 30px; border:none; border-radius:30px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px}
+.stars{color:#f5a623; font-size:22px}
 </style>
 </head>
 <body>
@@ -29,13 +32,40 @@ h2{color:#1a3c34}
 <div class="card"><img src="IMG-20261220-WA0006.jpg"><h3>الصفر الذهبي</h3><a class="btn" href="https://wa.me/212700297307?text=بغيت بحال هاد اللون الصفر">بغيت بحال هادا</a></div>
 </section>
 <section><h2>كيفاش خدامين؟</h2><p>كتواصل معنا، كنجيو عندك نشوفو الخدمة ونعطيوك الثمن</p></section>
+
+<section>
+<h2>شنو قالو الكليان؟</h2>
+<div id="reviews"></div>
+<div class="card">
+<h3>خلي الرأي ديالك</h3>
+<input id="rname" placeholder="السمية ديالك">
+<input id="rcity" placeholder="المدينة">
+<select id="rstars">
+<option value="5">★★★★★ ممتاز</option>
+<option value="4">★★★★ مزيان بزاف</option>
+<option value="3">★★★ مزيان</option>
+<option value="2">★★ متوسط</option>
+<option value="1">★ ضعيف</option>
+</select>
+<textarea id="rtext" rows="4" placeholder="شنو عجبك في الخدمة؟"></textarea>
+<br>
+<button onclick="sendReview()">صيفط الرأي ديالي</button>
+<p style="font-size:14px;color:#777">الرأي ديالك غادي يبان في الموقع من بعد ما نتأكدو منو</p>
+</div>
+</section>
+
 <section><h2>بغيتي تهنا؟</h2><a class="btn" href="https://wa.me/212700297307?text=سلام، بغيت نخدم تادلاكت">دوي معايا دابا فواتساب</a></section>
 
-<!-- عداد الزوار -->
-<div style="text-align:center; margin:20px; font-size:18px; font-weight:bold;">
-  👀 شافو الموقع: <br>
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsaadielmahdi6-maker.github.io%2Ftadelakt-akhawain&label=visits&countColor=%2325D366&style=flat" alt="visits" style="vertical-align:middle; width:auto; max-width:none; margin-top:5px;">
-</div>
-
+<script>
+function sendReview(){
+  var name=document.getElementById('rname').value.trim();
+  var city=document.getElementById('rcity').value.trim();
+  var stars=document.getElementById('rstars').value;
+  var text=document.getElementById('rtext').value.trim();
+  if(!name || !text){ alert('عمر السمية والرأي ديالك عافاك'); return; }
+  var msg='رأي جديد من الموقع\nالسمية: '+name+'\nالمدينة: '+city+'\nالنجوم: '+stars+'/5\nالرأي: '+text;
+  window.open('https://wa.me/212700297307?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
 </body>
 </html>
